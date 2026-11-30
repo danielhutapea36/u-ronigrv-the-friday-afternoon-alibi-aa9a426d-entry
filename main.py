@@ -27,6 +27,11 @@ def validate(text):
         raise ValueError("line must not be only whitespace")
     if len(text) > 160:
         raise ValueError("line is %d characters, over the 160 limit" % len(text))
+    if text.endswith(("\n", "\r")):
+        raise ValueError(
+            "line must not end with a trailing newline: the entry file "
+            "holds exactly the line, with no newline at the end"
+        )
     if "\n" in text or "\r" in text:
         raise ValueError("line must be a single line with no newline characters")
     if any(ord(char) < 32 for char in text):
